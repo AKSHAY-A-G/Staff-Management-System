@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .welcome-section {
+        text-align: center;
+        padding: 60px 20px;
+    }
+    .welcome-section h1 {
+        font-size: 2.5em;
+        margin-bottom: 20px;
+    }
+    .btn {
+        display: inline-block;
+        padding: 15px 30px;
+        margin: 10px;
+        font-size: 1.1em;
+        text-decoration: none;
+        color: #fff;
+        background-color: #007bff;
+        border-radius: 5px;
+        transition: background-color 0.3s;
+    }
+    .btn:hover {
+        background-color: #0056b3;
+    }
+</style>
+
+<div class="welcome-section">
+    <h1>Welcome to the Staff Management System</h1>
+    <p>Manage your employee records efficiently and easily.</p>
+    <div>
+        <a href="{% url 'employee_list' %}" class="btn">View Employees</a>
+        <a href="{% url 'add_employee' %}" class="btn">Add New Staff</a>
+    </div>
+</div>
+{% endblock %}

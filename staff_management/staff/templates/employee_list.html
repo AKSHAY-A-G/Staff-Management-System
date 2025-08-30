@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    h1 { margin-bottom: 20px; }
+    .filter-form {
+        margin-bottom: 25px;
+        padding: 20px;
+        background-color: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        display: flex;
+        gap: 15px;
+        align-items: center;
+    }
+    .filter-form input {
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        flex-grow: 1;
+    }
+    .filter-form button {
+        padding: 8px 15px;
+        border: none;
+        background-color: #007bff;
+        color: white;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+    .filter-form a {
+        color: #6c757d;
+        text-decoration: none;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    th, td {
+        padding: 12px;
+        border: 1px solid #ddd;
+        text-align: left;
+    }
+    th { background-color: #f2f2f2; }
+    tr:nth-child(even) { background-color: #f9f9f9; }
+    .actions a {
+        margin-right: 10px;
+        text-decoration: none;
+        color: #007bff;
+    }
+    .actions a.delete { color: #dc3545; }
+</style>
+
+<h1>Employee List</h1>
+
+<form class="filter-form" method="GET" action="{% url 'employee_list' %}">
+    <input type="text" name="name" placeholder="Filter by Name..." value="{{ request.GET.name }}">
+    <input type="text" name="department" placeholder="Filter by Department..." value="{{ request.GET.department }}">
+    <button type="submit">Filter</button>
+    <a href="{% url 'employee_list' %}">Clear</a>
+</form>
+
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Department</th>
+            <th>Role</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for employee in employees %}
+        <tr>
+            <td>{{ employee.name }}</td>
+            <td>{{ employee.email }}</td>
+            <td>{{ employee.department }}</td>
+            <td>{{ employee.role }}</td>
+            <td class="actions">
+                <a href="{% url 'edit_employee' employee.id %}">Edit</a>
+                <a href="{% url 'delete_employee' employee.id %}" class="delete">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5" style="text-align: center;">No employees found matching your criteria.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
