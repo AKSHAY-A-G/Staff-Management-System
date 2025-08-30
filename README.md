@@ -1,6 +1,3 @@
-# 👨‍💼 README for **Staff Management System (Django)**  
-
-```markdown
 # 👨‍💼 Staff Management System (Django)
 
 A web-based staff management system built using **Django**. It allows administrators to manage staff records with full CRUD operations and filtering options.
